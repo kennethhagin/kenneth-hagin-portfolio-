@@ -1,0 +1,1207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="Kenneth Hagin S. — Catalog Operations, Retail Product Operations and E-commerce Marketplace Operations professional.">
+  <title>Kenneth Hagin S. | Catalog & Retail Operations</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#090d19",
+            panel: "#111a2b",
+            teal: "#36e0c0",
+            violet: "#9c83ff"
+          },
+          fontFamily: {
+            sans: ["DM Sans", "sans-serif"],
+            display: ["Space Grotesk", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #090d19;
+      --panel: #111a2b;
+      --panel2: #151f32;
+      --text: #edf3ff;
+      --muted: #9aa9bf;
+      --teal: #36e0c0;
+      --violet: #9c83ff;
+      --border: rgba(166,185,220,.14);
+    }
+
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 10% 5%, rgba(54,224,192,.09), transparent 32%),
+        radial-gradient(ellipse at 90% 22%, rgba(156,131,255,.10), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+
+    h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; }
+    a { text-decoration: none; }
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9,13,25,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      white-space: nowrap;
+    }
+
+    .brand span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--teal); }
+
+    .menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      color: white;
+      background: var(--panel);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 10px;
+      padding: 12px 19px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn:hover { transform: translateY(-3px); }
+
+    .btn-primary {
+      color: #07131a;
+      background: linear-gradient(110deg, var(--teal), #8af0dc);
+      box-shadow: 0 8px 30px rgba(54,224,192,.15);
+    }
+
+    .btn-outline {
+      color: var(--text);
+      border: 1px solid rgba(54,224,192,.45);
+      background: rgba(54,224,192,.04);
+    }
+
+    .btn-outline:hover { background: rgba(54,224,192,.12); }
+
+    .hero {
+      min-height: 650px;
+      display: flex;
+      align-items: center;
+      padding: 95px 0 75px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 6vw, 72px);
+      line-height: 1.08;
+      margin: 17px 0;
+      letter-spacing: -2.5px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--teal), var(--violet));
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-role {
+      color: #d6e1f3;
+      font-size: 17px;
+      font-weight: 600;
+      max-width: 650px;
+      line-height: 1.6;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 15px;
+      margin: 20px 0 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(21,31,50,.96), rgba(14,20,35,.96));
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 25px 70px rgba(0,0,0,.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card:before {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: rgba(54,224,192,.12);
+      filter: blur(70px);
+      top: -80px;
+      right: -60px;
+    }
+
+    .initials {
+      width: 88px;
+      height: 88px;
+      display: grid;
+      place-items: center;
+      border-radius: 23px;
+      font-family: "Space Grotesk";
+      font-size: 34px;
+      font-weight: 700;
+      color: var(--teal);
+      border: 1px solid rgba(54,224,192,.3);
+      background: linear-gradient(140deg, rgba(54,224,192,.15), rgba(156,131,255,.12));
+      margin-bottom: 24px;
+    }
+
+    .hero-card h3 { font-size: 21px; margin: 0 0 6px; }
+    .hero-card p { color: var(--muted); font-size: 13px; margin: 0; }
+
+    .status {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 25px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      color: #cbd7e9;
+      font-size: 11px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 10px var(--teal);
+    }
+
+    section { padding: 95px 0; scroll-margin-top: 75px; }
+
+    .section-alt {
+      background: rgba(17,26,43,.52);
+      border-top: 1px solid rgba(255,255,255,.025);
+      border-bottom: 1px solid rgba(255,255,255,.025);
+    }
+
+    .section-heading { margin-bottom: 42px; }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      margin: 10px 0;
+      letter-spacing: -1px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 700px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, rgba(21,31,50,.95), rgba(15,23,39,.95));
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 25px;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(54,224,192,.35);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 25px;
+    }
+
+    .about-copy { color: #c1ccdd; font-size: 14px; }
+
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 13px;
+    }
+
+    .snapshot {
+      background: rgba(54,224,192,.045);
+      border: 1px solid rgba(54,224,192,.15);
+      border-radius: 13px;
+      padding: 17px;
+    }
+
+    .snapshot strong {
+      display: block;
+      color: var(--teal);
+      font-family: "Space Grotesk";
+      font-size: 23px;
+    }
+
+    .snapshot span { color: var(--muted); font-size: 11px; }
+
+    .timeline {
+      position: relative;
+      margin-left: 10px;
+      padding-left: 30px;
+      border-left: 1px solid rgba(54,224,192,.35);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .timeline-item:before {
+      content: "";
+      position: absolute;
+      left: -36px;
+      top: 7px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 15px rgba(54,224,192,.5);
+    }
+
+    .meta {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .timeline h3 { font-size: 20px; margin: 7px 0 3px; }
+    .timeline h4 { font-size: 13px; color: #c4d0e1; margin: 0 0 10px; }
+    .timeline p, .timeline li { color: var(--muted); font-size: 13px; }
+    .timeline ul { padding-left: 18px; margin: 10px 0; }
+
+    .achievement-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 17px;
+    }
+
+    .achievement-number {
+      font-family: "Space Grotesk";
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1.2;
+      margin-bottom: 13px;
+    }
+
+    .achievement-card h3 { font-size: 17px; margin: 0 0 8px; }
+    .achievement-card p { font-size: 13px; color: var(--muted); margin: 0; }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 20px;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .project-icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: rgba(156,131,255,.12);
+      border: 1px solid rgba(156,131,255,.25);
+      color: var(--violet);
+      font-size: 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--teal);
+      background: rgba(54,224,192,.07);
+      border: 1px solid rgba(54,224,192,.18);
+      border-radius: 30px;
+      padding: 5px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      margin: 4px 4px 0 0;
+    }
+
+    .project-card h3 { font-size: 19px; line-height: 1.4; margin: 0 0 12px; }
+    .project-card p { color: var(--muted); font-size: 13px; }
+    .project-card .btn { margin-top: 17px; }
+
+    .note {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 15px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .skill-group h3 {
+      color: var(--teal);
+      font-size: 14px;
+      margin: 0 0 15px;
+    }
+
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill {
+      color: #d5deec;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .education-card h3 { font-size: 18px; margin: 10px 0 4px; }
+    .education-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+
+    .cert-list { display: grid; gap: 11px; }
+
+    .cert {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 13px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .cert-mark {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      color: var(--teal);
+      background: rgba(54,224,192,.1);
+      border-radius: 8px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--text);
+      padding: 17px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link:hover { border-color: var(--teal); }
+    .contact-link span:first-child { font-size: 21px; }
+
+    .resume-box {
+      text-align: center;
+      padding: 48px 25px;
+      background: linear-gradient(130deg, rgba(54,224,192,.09), rgba(156,131,255,.09));
+      border: 1px solid rgba(54,224,192,.2);
+      border-radius: 22px;
+    }
+
+    .resume-box h3 { font-size: 25px; margin: 0 0 10px; }
+    .resume-box p { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+    footer {
+      padding: 27px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 20px;
+      background: rgba(0,0,0,.82);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      width: min(950px,100%);
+      height: min(85vh,750px);
+      background: #101a2a;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-bar {
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .modal-bar button {
+      color: white;
+      background: transparent;
+      border: 0;
+      font-size: 22px;
+    }
+
+    .modal iframe {
+      width: 100%;
+      flex: 1;
+      border: 0;
+      background: white;
+    }
+
+    .modal-placeholder {
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 30px;
+      color: var(--muted);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media(max-width:900px) {
+      .nav-links { gap: 11px; }
+      .nav-links a { font-size: 10px; }
+      .hero-grid { gap: 30px; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:700px) {
+      .menu-btn { display: block; }
+      .nav-inner { min-height: 68px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px 5%;
+        background: #0d1423;
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 10px 0; font-size: 13px; }
+      .hero { min-height: auto; padding: 75px 0 55px; }
+      .hero-grid, .about-grid, .project-grid, .education-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      .hero h1 { letter-spacing: -1.5px; }
+      section { padding: 70px 0; }
+      .achievement-grid { grid-template-columns: 1fr 1fr; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .snapshot-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media(max-width:430px) {
+      .achievement-grid { grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; }
+      .snapshot { padding: 12px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">KENNETH<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="#resume">Resume</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1. HOME -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">Professional Portfolio · 2026</div>
+        <h1>Hello, I'm<br><span class="gradient-text">Kenneth Hagin S.</span></h1>
+
+        <p class="hero-role">
+          Catalog Operations | Retail Product Operations |
+          E-commerce Marketplace Operations.
+        </p>
+
+        <p class="hero-desc">
+          An MBA graduate with 5 years of experience in e-commerce
+          catalog operations at Amazon, specialising in product data
+          accuracy, competitor mapping, marketplace operations,
+          process improvement, and operational excellence.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore My Projects ↗</a>
+          <a class="btn btn-outline" href="#resume">View Resume ↓</a>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="initials">KH</div>
+        <h3>Kenneth Hagin S.</h3>
+        <p>Catalog & Retail Operations Professional</p>
+        <p>Amazon Experience · AI Portfolio Projects · MBA Finance</p>
+
+        <div class="status">
+          <span class="status-dot"></span>
+          Professional Portfolio
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER SNAPSHOT -->
+  <section style="padding-top:0;padding-bottom:45px">
+    <div class="container">
+      <div class="snapshot-grid reveal">
+        <div class="snapshot">
+          <strong>5 Years</strong>
+          <span>Amazon Catalog Operations Experience</span>
+        </div>
+        <div class="snapshot">
+          <strong>EU9</strong>
+          <span>European Marketplace Operations</span>
+        </div>
+        <div class="snapshot">
+          <strong>MBA</strong>
+          <span>Finance · Loyola College</span>
+        </div>
+        <div class="snapshot">
+          <strong>AI Projects</strong>
+          <span>Independent Portfolio Work</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT -->
+  <section id="about" class="section-alt">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">01 / About</div>
+        <h2>About <span class="gradient-text">Me</span></h2>
+        <p>Professional background, operational experience and areas of focus.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card reveal">
+          <h3 style="font-size:20px;margin-top:0">My Professional Journey</h3>
+          <div class="about-copy">
+            <p>
+              I am an MBA Finance graduate with five years of experience
+              in Amazon's e-commerce catalog operations environment.
+              My work has focused on product data accuracy, competitor
+              product mapping, marketplace operations and quality review.
+            </p>
+            <p>
+              My experience includes working with European marketplaces,
+              validating competitor product matches, identifying catalog
+              discrepancies and supporting process quality through
+              structured audits and root cause analysis.
+            </p>
+            <p>
+              Alongside my professional experience, I have developed
+              independent portfolio projects exploring AI-assisted
+              product matching and agentic research workflows using
+              publicly available information.
+            </p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3 style="font-size:20px;margin-top:0">Professional Focus</h3>
+          <div class="skill-list">
+            <span class="tag">Catalog Operations</span>
+            <span class="tag">Product Data Quality</span>
+            <span class="tag">Competitor Mapping</span>
+            <span class="tag">Marketplace Research</span>
+            <span class="tag">Process Improvement</span>
+            <span class="tag">AI-Assisted Workflows</span>
+            <span class="tag">Root Cause Analysis</span>
+            <span class="tag">Retail Operations</span>
+          </div>
+          <p class="note">Focused on accuracy, operational consistency and practical process improvements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">02 / Career</div>
+        <h2>Professional <span class="gradient-text">Experience</span></h2>
+        <p>My professional experience across e-commerce operations and customer support.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="meta">October 2021 – October 2026 · Remote</div>
+          <h3>Catalog Assistant</h3>
+          <h4>Amazon India</h4>
+          <ul>
+            <li>Handled catalog operations across nine European marketplaces: Germany, France, Italy, Spain, United Kingdom, Sweden, Netherlands, Poland and Belgium.</li>
+            <li>Performed competitor URL-to-Amazon ASIN mapping and retail product matching.</li>
+            <li>Reviewed product information and validated critical attributes to support catalog accuracy.</li>
+            <li>Identified discrepancies, supported error correction and contributed to quality and productivity monitoring.</li>
+            <li>Applied root cause analysis and structured review methods to investigate process issues.</li>
+          </ul>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="meta">Previous Experience · 10 Months</div>
+          <h3>Customer Support Officer</h3>
+          <h4>Allsec Technologies · Chennai, India</h4>
+          <ul>
+            <li>Handled customer support activities involving payment-related queries and disputes.</li>
+            <li>Supported resolution workflows involving payment authorisations, fee waivers and merchant-related concerns.</li>
+            <li>Worked with customer account and service-related information to support case resolution.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ACHIEVEMENTS -->
+  <section id="achievements" class="section-alt">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">03 / Impact</div>
+        <h2>Achievements & <span class="gradient-text">Impact</span></h2>
+        <p>Selected examples of operational contribution and measurable work scope.</p>
+      </div>
+
+      <div class="achievement-grid">
+        <div class="card achievement-card reveal">
+          <div class="achievement-number">25 Associates</div>
+          <h3>Prime Day Productivity Auditing</h3>
+          <p>
+            Conducted daily productivity audits across 25 associates
+            during Prime Day sales operations, reviewing performance
+            and identifying opportunities for improvement.
+          </p>
+        </div>
+
+        <div class="card achievement-card reveal">
+          <div class="achievement-number">24.7%</div>
+          <h3>Quality Error Identification</h3>
+          <p>
+            Identified a 24.7% error rate through audit analysis,
+            highlighting quality gaps requiring further investigation
+            and corrective action.
+          </p>
+        </div>
+
+        <div class="card achievement-card reveal">
+          <div class="achievement-number">100+ Sub-brands</div>
+          <h3>Competitor Pricing Intelligence</h3>
+          <p>
+            Mapped competitor products against Amazon listings,
+            identified lower-priced competitor offers and escalated
+            pricing opportunities across more than 100 sub-brands
+            during major annual sales events.
+          </p>
+        </div>
+
+        <div class="card achievement-card reveal">
+          <div class="achievement-number">$1 Billion+</div>
+          <h3>High-Value Sales Event Coverage</h3>
+          <p>
+            Supported catalog and competitor analysis for products
+            associated with sales events involving more than
+            $1 billion in revenue. This represents event scale,
+            not individual revenue attribution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">04 / Independent Work</div>
+        <h2>Projects & <span class="gradient-text">Research</span></h2>
+        <p>
+          Independent portfolio projects exploring AI-assisted catalog
+          workflows, product matching and structured marketplace research.
+        </p>
+      </div>
+
+      <div class="project-grid">
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">⌘</div>
+            <span class="tag">AI · Catalog Intelligence</span>
+          </div>
+          <h3>AI-Powered Competitor URL-to-ASIN Mapping</h3>
+          <p>
+            The workflow compares critical product attributes,
+            records evidence and reason codes, and flags uncertain
+            cases for human review.
+          </p>
+          <div>
+            <span class="tag">Product Matching</span>
+            <span class="tag">Attribute Extraction</span>
+            <span class="tag">Human Review</span>
+          </div>
+          <button class="btn btn-outline project-btn"
+            data-file="assets/competitor-url-to-asin.pdf"
+            data-title="AI-Powered Competitor URL-to-ASIN Mapping">
+            View Project ↗
+          </button>
+        </article>
+
+        <article class="card project-card reveal">
+          <div class="project-top">
+            <div class="project-icon">✧</div>
+            <span class="tag">Agentic AI · Research</span>
+          </div>
+          <h3>Agentic AI Competitor Sub-brand Discovery on Amazon</h3>
+          <p>
+            A structured research workflow that organizes related
+            product brands and market observations into a clear
+            reference for assortment comparison and follow-up
+            catalog analysis.
+          </p>
+          <div>
+            <span class="tag">Agentic Workflows</span>
+            <span class="tag">Brand Research</span>
+            <span class="tag">Market Analysis</span>
+          </div>
+          <button class="btn btn-outline project-btn"
+            data-file="assets/competitor-sub-brand-discovery.pdf"
+            data-title="Agentic AI Competitor Sub-brand Discovery">
+            View Project ↗
+          </button>
+        </article>
+      </div>
+
+      <p class="note">
+        These are independent portfolio projects based on public information.
+        They do not represent access to or disclosure of an employer's
+        confidential internal data, tools or processes.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS -->
+  <section id="skills" class="section-alt">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">05 / Capabilities</div>
+        <h2>Skills & <span class="gradient-text">Expertise</span></h2>
+        <p>Core professional capabilities and technical skills.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="card skill-group reveal">
+          <h3>Catalog & Marketplace Operations</h3>
+          <div class="skill-list">
+            <span class="skill">E-commerce Catalog Operations</span>
+            <span class="skill">Retail Product Operations</span>
+            <span class="skill">Marketplace Operations (EU9)</span>
+            <span class="skill">Competitor URL-to-ASIN Mapping</span>
+            <span class="skill">Product Data Quality & Accuracy</span>
+          </div>
+        </div>
+
+        <div class="card skill-group reveal">
+          <h3>Process & Quality Management</h3>
+          <div class="skill-list">
+            <span class="skill">Root Cause Analysis (RCA)</span>
+            <span class="skill">Process Improvement</span>
+            <span class="skill">Quality Assurance & Performance Management</span>
+          </div>
+        </div>
+
+        <div class="card skill-group reveal">
+          <h3>AI & Technology</h3>
+          <div class="skill-list">
+            <span class="skill">AI-Assisted Research & Automation</span>
+            <span class="skill">Agentic AI Workflows</span>
+            <span class="skill">Advanced Microsoft Excel</span>
+            <span class="skill">SQL (Beginner)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. EDUCATION & CERTIFICATIONS -->
+  <section id="education">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">06 / Learning</div>
+        <h2>Education & <span class="gradient-text">Certifications</span></h2>
+        <p>Academic background and professional learning.</p>
+      </div>
+
+      <div class="education-grid">
+        <div class="card education-card reveal">
+          <div class="eyebrow">Academic Qualification</div>
+          <h3>Master of Business Administration</h3>
+          <p><strong>Specialisation:</strong> Finance</p>
+          <p>Loyola College, Chennai</p>
+          <p>November 2021 – October 2023</p>
+        </div>
+
+        <div class="card reveal">
+          <div class="eyebrow">Professional Certifications</div>
+          <div class="cert-list" style="margin-top:17px">
+            <div class="cert">
+              <span class="cert-mark">✓</span>
+              Six Sigma Green Belt
+            </div>
+            <div class="cert">
+              <span class="cert-mark">✓</span>
+              IBM AI Product Manager Certificate
+            </div>
+            <div class="cert">
+              <span class="cert-mark">✓</span>
+              Coursiv – Master of AI Tools Certificate
+            </div>
+            <div class="cert">
+              <span class="cert-mark">✓</span>
+              Google AI Essentials Specialization
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="section-heading reveal">
+        <div class="eyebrow">07 / Connect</div>
+        <h2>Let's <span class="gradient-text">Connect</span></h2>
+        <p>
+          For professional opportunities, collaboration and
+          conversations about catalog and retail operations.
+        </p>
+      </div>
+
+      <div class="contact-grid reveal">
+        <a class="contact-link" href="mailto:kennethhagin99@gmail.com">
+          <span>✉</span>
+          <span>
+            <strong>Email</strong><br>
+            kennethhagin99@gmail.com
+          </span>
+        </a>
+
+        <a class="contact-link"
+          href="https://www.linkedin.com/in/kenneth-hagin-b588b71a7?trk=contact-info"
+          target="_blank" rel="noopener noreferrer">
+          <span>in</span>
+          <span>
+            <strong>LinkedIn</strong><br>
+            View Professional Profile ↗
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. RESUME -->
+  <section id="resume">
+    <div class="container">
+      <div class="resume-box reveal">
+        <div class="eyebrow">08 / Professional Profile</div>
+        <h3>Explore My Resume</h3>
+        <p>
+          View my professional experience, achievements,
+          education and qualifications in more detail.
+        </p>
+        <a class="btn btn-primary"
+          href="assets/Kenneth-Hagin-Resume.pdf"
+          target="_blank" rel="noopener noreferrer">
+          View / Download Resume ↗
+        </a>
+        <p class="note">The latest résumé PDF will be added here when provided.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © <span id="year"></span> Kenneth Hagin S. · Professional Portfolio
+    <br>
+    Catalog Operations | Retail Product Operations | E-commerce Marketplace Operations
+  </div>
+</footer>
+
+<!-- PROJECT PDF VIEWER -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-label="Project document viewer">
+  <div class="modal-content">
+    <div class="modal-bar">
+      <strong id="modalTitle">Project Document</strong>
+      <button id="closeModal" aria-label="Close viewer">×</button>
+    </div>
+    <iframe id="projectFrame" title="Project PDF viewer"></iframe>
+    <div class="modal-placeholder" id="modalPlaceholder" style="display:none">
+      <div>
+        <h3>Project PDF not uploaded yet</h3>
+        <p>The PDF will appear here after it is added to the website's assets folder.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.textContent = isOpen ? "×" : "☰";
+  });
+
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Project PDF viewer
+  const modal = document.getElementById("projectModal");
+  const frame = document.getElementById("projectFrame");
+  const placeholder = document.getElementById("modalPlaceholder");
+
+  document.querySelectorAll(".project-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      const file = button.dataset.file;
+      document.getElementById("modalTitle").textContent = button.dataset.title;
+      modal.classList.add("open");
+      frame.style.display = "block";
+      placeholder.style.display = "none";
+
+      fetch(file, { method: "HEAD" })
+        .then(response => {
+          if (!response.ok) throw new Error("PDF not found");
+          frame.src = file + "#toolbar=0&navpanes=0";
+        })
+        .catch(() => {
+          frame.style.display = "none";
+          placeholder.style.display = "grid";
+        });
+    });
+  });
+
+  function closeProjectModal() {
+    modal.classList.remove("open");
+    frame.src = "about:blank";
+  }
+
+  document.getElementById("closeModal").addEventListener("click", closeProjectModal);
+
+  modal.addEventListener("click", event => {
+    if (event.target === modal) closeProjectModal();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeProjectModal();
+  });
+
+  // Reveal animations
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Highlight active navigation section
+  const sections = document.querySelectorAll("main section[id]");
+  const navItems = document.querySelectorAll(".nav-links a");
+
+  const sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(link => {
+          link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + entry.target.id
+          );
+        });
+      }
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+
+  sections.forEach(section => sectionObserver.observe(section));
+</script>
+
+</body>
+</html>
