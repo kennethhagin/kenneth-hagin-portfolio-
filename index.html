@@ -639,10 +639,33 @@
         animation-duration: .01ms !important;
       }
     }
-  </style>
+ /* Neural Network Mesh Background */
+#networkCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.25;
+  transition: opacity 1s ease;
+}
+
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Stronger mesh effect on homepage */
+body.home-active #networkCanvas {
+  opacity: 0.48;
+} </style>
 </head>
 
 <body>
+  <canvas id="networkCanvas" aria-hidden="true"></canvas>
 
 <header class="navbar">
   <div class="container nav-inner">
@@ -1109,7 +1132,105 @@
   </div>
 </div>
 
-<script>
+<script>  // Neural Network Mesh Animation
+  const networkCanvas = document.getElementById("networkCanvas");
+  const networkCtx = networkCanvas.getContext("2d");
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let networkNodes = [];
+  let animationFrame;
+
+  function setupNetwork() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    networkCanvas.width = width * pixelRatio;
+    networkCanvas.height = height * pixelRatio;
+    networkCanvas.style.width = width + "px";
+    networkCanvas.style.height = height + "px";
+
+    networkCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const count = Math.min(75, Math.max(30, Math.floor(width / 16)));
+
+    networkNodes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: (Math.random() - 0.5) * 0.25,
+      radius: Math.random() * 1.5 + 1
+    }));
+
+    drawNetwork();
+  }
+
+  function drawNetwork() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    networkCtx.clearRect(0, 0, width, height);
+
+    networkNodes.forEach(node => {
+      if (!prefersReducedMotion) {
+        node.x += node.vx;
+        node.y += node.vy;
+
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
+      }
+
+      networkNodes.forEach(other => {
+        const dx = node.x - other.x;
+        const dy = node.y - other.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 135) {
+          networkCtx.beginPath();
+          networkCtx.moveTo(node.x, node.y);
+          networkCtx.lineTo(other.x, other.y);
+
+          networkCtx.strokeStyle =
+            `rgba(54, 224, 192, ${0.13 * (1 - distance / 135)})`;
+
+          networkCtx.lineWidth = 0.7;
+          networkCtx.stroke();
+        }
+      });
+
+      networkCtx.beginPath();
+      networkCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+      networkCtx.fillStyle = "rgba(156, 131, 255, 0.65)";
+      networkCtx.fill();
+    });
+
+    if (!prefersReducedMotion) {
+      animationFrame = requestAnimationFrame(drawNetwork);
+    }
+  }
+
+  setupNetwork();
+
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(animationFrame);
+    setupNetwork();
+  });
+
+  // Stronger effect while homepage is visible
+  const homeSection = document.getElementById("home");
+
+  const homeObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      document.body.classList.toggle(
+        "home-active",
+        entry.isIntersecting
+      );
+    });
+  }, { threshold: 0.2 });
+
+  homeObserver.observe(homeSection);
   // Mobile navigation
   const menuBtn = document.getElementById("menuBtn");
   const navLinks = document.getElementById("navLinks");
