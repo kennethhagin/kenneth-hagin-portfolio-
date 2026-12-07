@@ -44,7 +44,10 @@
       --border: rgba(166,185,220,.14);
     }
 
-    * { box-sizing: border-box; scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -55,11 +58,40 @@
       color: var(--text);
       font-family: "DM Sans", sans-serif;
       line-height: 1.7;
+      isolation: isolate;
     }
 
-    h1,h2,h3,h4 { font-family: "Space Grotesk", sans-serif; }
+    h1,h2,h3,h4 {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
     a { text-decoration: none; }
     button { cursor: pointer; }
+
+    /* Neural Network Mesh Background */
+    #networkCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+      filter: drop-shadow(0 0 5px rgba(54,224,192,.35));
+      transition: opacity 1s ease;
+    }
+
+    body.home-active #networkCanvas {
+      opacity: 0.78;
+    }
+
+    /* Keep the website content above the canvas */
+    body > header,
+    body > main,
+    body > footer {
+      position: relative;
+      z-index: 1;
+    }
 
     .container {
       width: min(1120px, 90%);
@@ -106,7 +138,9 @@
     }
 
     .nav-links a:hover,
-    .nav-links a.active { color: var(--teal); }
+    .nav-links a.active {
+      color: var(--teal);
+    }
 
     .menu-btn {
       display: none;
@@ -144,7 +178,9 @@
       background: rgba(54,224,192,.04);
     }
 
-    .btn-outline:hover { background: rgba(54,224,192,.12); }
+    .btn-outline:hover {
+      background: rgba(54,224,192,.12);
+    }
 
     .hero {
       min-height: 650px;
@@ -239,8 +275,16 @@
       margin-bottom: 24px;
     }
 
-    .hero-card h3 { font-size: 21px; margin: 0 0 6px; }
-    .hero-card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .hero-card h3 {
+      font-size: 21px;
+      margin: 0 0 6px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
 
     .status {
       display: inline-flex;
@@ -262,7 +306,10 @@
       box-shadow: 0 0 10px var(--teal);
     }
 
-    section { padding: 95px 0; scroll-margin-top: 75px; }
+    section {
+      padding: 95px 0;
+      scroll-margin-top: 75px;
+    }
 
     .section-alt {
       background: rgba(17,26,43,.52);
@@ -304,7 +351,10 @@
       gap: 25px;
     }
 
-    .about-copy { color: #c1ccdd; font-size: 14px; }
+    .about-copy {
+      color: #c1ccdd;
+      font-size: 14px;
+    }
 
     .snapshot-grid {
       display: grid;
@@ -326,7 +376,10 @@
       font-size: 23px;
     }
 
-    .snapshot span { color: var(--muted); font-size: 11px; }
+    .snapshot span {
+      color: var(--muted);
+      font-size: 11px;
+    }
 
     .timeline {
       position: relative;
@@ -360,10 +413,27 @@
       text-transform: uppercase;
     }
 
-    .timeline h3 { font-size: 20px; margin: 7px 0 3px; }
-    .timeline h4 { font-size: 13px; color: #c4d0e1; margin: 0 0 10px; }
-    .timeline p, .timeline li { color: var(--muted); font-size: 13px; }
-    .timeline ul { padding-left: 18px; margin: 10px 0; }
+    .timeline h3 {
+      font-size: 20px;
+      margin: 7px 0 3px;
+    }
+
+    .timeline h4 {
+      font-size: 13px;
+      color: #c4d0e1;
+      margin: 0 0 10px;
+    }
+
+    .timeline p,
+    .timeline li {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .timeline ul {
+      padding-left: 18px;
+      margin: 10px 0;
+    }
 
     .achievement-grid {
       display: grid;
@@ -380,8 +450,16 @@
       margin-bottom: 13px;
     }
 
-    .achievement-card h3 { font-size: 17px; margin: 0 0 8px; }
-    .achievement-card p { font-size: 13px; color: var(--muted); margin: 0; }
+    .achievement-card h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .achievement-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
 
     .project-grid {
       display: grid;
@@ -421,8 +499,17 @@
       margin: 4px 4px 0 0;
     }
 
-    .project-card h3 { font-size: 19px; line-height: 1.4; margin: 0 0 12px; }
-    .project-card p { color: var(--muted); font-size: 13px; }
+    .project-card h3 {
+      font-size: 19px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
     .project-card .btn { margin-top: 17px; }
 
     .note {
@@ -443,7 +530,11 @@
       margin: 0 0 15px;
     }
 
-    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
     .skill {
       color: #d5deec;
@@ -460,10 +551,21 @@
       gap: 20px;
     }
 
-    .education-card h3 { font-size: 18px; margin: 10px 0 4px; }
-    .education-card p { color: var(--muted); font-size: 13px; margin: 4px 0; }
+    .education-card h3 {
+      font-size: 18px;
+      margin: 10px 0 4px;
+    }
 
-    .cert-list { display: grid; gap: 11px; }
+    .education-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 11px;
+    }
 
     .cert {
       display: flex;
@@ -505,8 +607,13 @@
       overflow-wrap: anywhere;
     }
 
-    .contact-link:hover { border-color: var(--teal); }
-    .contact-link span:first-child { font-size: 21px; }
+    .contact-link:hover {
+      border-color: var(--teal);
+    }
+
+    .contact-link span:first-child {
+      font-size: 21px;
+    }
 
     .resume-box {
       text-align: center;
@@ -516,8 +623,16 @@
       border-radius: 22px;
     }
 
-    .resume-box h3 { font-size: 25px; margin: 0 0 10px; }
-    .resume-box p { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+    .resume-box h3 {
+      font-size: 25px;
+      margin: 0 0 10px;
+    }
+
+    .resume-box p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
 
     footer {
       padding: 27px 0;
@@ -588,7 +703,10 @@
       transition: opacity .6s ease, transform .6s ease;
     }
 
-    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
 
     @media(max-width:900px) {
       .nav-links { gap: 11px; }
@@ -600,6 +718,7 @@
     @media(max-width:700px) {
       .menu-btn { display: block; }
       .nav-inner { min-height: 68px; }
+
       .nav-links {
         display: none;
         position: absolute;
@@ -617,7 +736,15 @@
       .nav-links.open { display: flex; }
       .nav-links a { padding: 10px 0; font-size: 13px; }
       .hero { min-height: auto; padding: 75px 0 55px; }
-      .hero-grid, .about-grid, .project-grid, .education-grid, .contact-grid { grid-template-columns: 1fr; }
+
+      .hero-grid,
+      .about-grid,
+      .project-grid,
+      .education-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
       .hero-grid { gap: 35px; }
       .hero h1 { letter-spacing: -1.5px; }
       section { padding: 70px 0; }
@@ -639,47 +766,7 @@
         animation-duration: .01ms !important;
       }
     }
- body.home-active #networkCanvas {
-  opacity: 0.48;
-}
-#networkCanvas {
-  /* Premium Futuristic Neural Network Background */
-#networkCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.42;
-  filter: drop-shadow(0 0 5px rgba(54, 224, 192, 0.35));
-  transition: opacity 1s ease;
-}
-
-body > header,
-body > main,
-body > footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Stronger effect on homepage */
-body.home-active #networkCanvas {
-  opacity: 0.78;
-}
-}
-
-body > header,
-body > main,
-body > footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Stronger mesh effect on homepage */
-body.home-active #networkCanvas {
-  opacity: 0.48;
-} </style>
+  </style>
 </head>
 
 <body>
@@ -1150,9 +1237,11 @@ body.home-active #networkCanvas {
   </div>
 </div>
 
-<script>  // Neural Network Mesh Animation
+<script>
+  // Neural Network Mesh Animation
   const networkCanvas = document.getElementById("networkCanvas");
   const networkCtx = networkCanvas.getContext("2d");
+
   const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)"
   ).matches;
@@ -1191,7 +1280,7 @@ body.home-active #networkCanvas {
 
     networkCtx.clearRect(0, 0, width, height);
 
-    networkNodes.forEach(node => {
+    networkNodes.forEach((node, index) => {
       if (!prefersReducedMotion) {
         node.x += node.vx;
         node.y += node.vy;
@@ -1200,7 +1289,9 @@ body.home-active #networkCanvas {
         if (node.y < 0 || node.y > height) node.vy *= -1;
       }
 
-      networkNodes.forEach(other => {
+      // Draw each connection only once
+      for (let i = index + 1; i < networkNodes.length; i++) {
+        const other = networkNodes[i];
         const dx = node.x - other.x;
         const dy = node.y - other.y;
         const distance = Math.sqrt(dx * dx + dy * dy);
@@ -1216,14 +1307,16 @@ body.home-active #networkCanvas {
           networkCtx.lineWidth = 0.7;
           networkCtx.stroke();
         }
-      });
+      }
 
+      // Glowing network nodes
       networkCtx.beginPath();
       networkCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
       networkCtx.fillStyle = "rgba(156, 131, 255, 0.95)";
-networkCtx.shadowBlur = 12;
-networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
-      networkCtx.fill();networkCtx.shadowBlur = 0;
+      networkCtx.shadowBlur = 12;
+      networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
+      networkCtx.fill();
+      networkCtx.shadowBlur = 0;
     });
 
     if (!prefersReducedMotion) {
@@ -1251,6 +1344,7 @@ networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
   }, { threshold: 0.2 });
 
   homeObserver.observe(homeSection);
+
   // Mobile navigation
   const menuBtn = document.getElementById("menuBtn");
   const navLinks = document.getElementById("navLinks");
@@ -1277,6 +1371,7 @@ networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
   document.querySelectorAll(".project-btn").forEach(button => {
     button.addEventListener("click", () => {
       const file = button.dataset.file;
+
       document.getElementById("modalTitle").textContent = button.dataset.title;
       modal.classList.add("open");
       frame.style.display = "block";
@@ -1299,7 +1394,10 @@ networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
     frame.src = "about:blank";
   }
 
-  document.getElementById("closeModal").addEventListener("click", closeProjectModal);
+  document.getElementById("closeModal").addEventListener(
+    "click",
+    closeProjectModal
+  );
 
   modal.addEventListener("click", event => {
     if (event.target === modal) closeProjectModal();
@@ -1319,7 +1417,9 @@ networkCtx.shadowColor = "rgba(54, 224, 192, 0.85)";
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
 
   // Footer year
   document.getElementById("year").textContent = new Date().getFullYear();
