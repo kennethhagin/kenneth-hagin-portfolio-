@@ -86,7 +86,17 @@
     .avatar{position:relative;width:96px;height:96px;margin-bottom:24px}
     .avatar::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 0deg,var(--teal),var(--violet),var(--pink),var(--teal));animation:spin 6s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
     @keyframes spin{to{transform:rotate(360deg)}}
-    .initials{position:absolute;inset:6px;display:grid;place-items:center;border-radius:50%;font-family:"Space Grotesk";font-size:32px;font-weight:700;color:var(--teal);background:#0b1426}
+    .initials {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  display: block;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  background: #0b1426;
+}
     .hero-card h3{font-size:22px;margin-bottom:6px}
     .hero-card p{color:var(--muted);font-size:14px;margin:0 0 4px}
     .status{display:inline-flex;gap:9px;align-items:center;margin-top:22px;padding:8px 14px;border:1px solid rgba(54,224,192,.3);border-radius:30px;color:#cdeee8;font-size:12px;background:rgba(54,224,192,.06)}
@@ -269,7 +279,7 @@
         <span class="scroll-hint"><i></i>Scroll</span>
       </div>
       <div class="hero-card reveal">
-        <div class="avatar"><div class="initials">KH</div></div>
+        <div class="avatar"><img src="assets/profile.jpg" alt="Profile Photo" class="initials">
         <h3>Kenneth Hagin S.</h3>
         <p>Catalog & Retail Operations Professional</p>
         <p>Amazon Experience · AI Portfolio Projects · MBA Finance</p>
